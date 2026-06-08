@@ -1,0 +1,73 @@
+syntax = "proto3";
+
+package agennext.snap.v1;
+
+import "google/protobuf/timestamp.proto";
+
+option go_package = "github.com/AGenNext/Agent-Snap/gen/go/agennext/snap/v1;snapv1";
+
+enum SnapStatus {
+  SNAP_STATUS_UNSPECIFIED = 0;
+  SNAP_STATUS_DRAFT = 1;
+  SNAP_STATUS_BUILT = 2;
+  SNAP_STATUS_ASSERTED = 3;
+  SNAP_STATUS_RELEASE_CANDIDATE = 4;
+  SNAP_STATUS_RELEASED = 5;
+  SNAP_STATUS_REVOKED = 6;
+  SNAP_STATUS_ARCHIVED = 7;
+}
+
+enum SnapConfinement {
+  SNAP_CONFINEMENT_UNSPECIFIED = 0;
+  SNAP_CONFINEMENT_STRICT = 1;
+  SNAP_CONFINEMENT_CLASSIC = 2;
+  SNAP_CONFINEMENT_DEVMODE = 3;
+}
+
+message SnapPackage {
+  string id = 1;
+  string name = 2;
+  string version = 3;
+  string publisher = 4;
+  SnapConfinement confinement = 5;
+  repeated string channels = 6;
+  repeated string interfaces = 7;
+  repeated string constraints = 8;
+  repeated string evidence_refs = 9;
+  SnapStatus status = 10;
+  google.protobuf.Timestamp created_at = 11;
+}
+
+message SnapAssertion {
+  string id = 1;
+  string snap_package_id = 2;
+  string assertion_type = 3;
+  string signer = 4;
+  string digest = 5;
+  repeated string evidence_refs = 6;
+  SnapStatus status = 7;
+  google.protobuf.Timestamp asserted_at = 8;
+}
+
+message SnapRelease {
+  string id = 1;
+  string snap_package_id = 2;
+  string channel = 3;
+  string revision = 4;
+  repeated string assertion_refs = 5;
+  repeated string provenance_refs = 6;
+  bool human_approved = 7;
+  SnapStatus status = 8;
+  google.protobuf.Timestamp released_at = 9;
+}
+
+message SnapInstallEvidence {
+  string id = 1;
+  string snap_package_id = 2;
+  string device_ref = 3;
+  string channel = 4;
+  string revision = 5;
+  repeated string assertion_refs = 6;
+  repeated string evidence_refs = 7;
+  google.protobuf.Timestamp observed_at = 8;
+}
